@@ -9,6 +9,6 @@ It combines boardgamegeek.com api with boardgameprices.co.uk api to achieve the 
 
 While the aforementioned websites are very functional they don't really spark much joy, so I wanted something colorful, modern, and different... That's why I decided to go for a neobrutalism(ish) style which felt like a perfect theme to experiment with.
 
-Here is a screenshot displaying 50 most popular games:
+Here is a screenshot displaying 50 hottest games:
 
-<img width="1920" height="911" alt="Screenshot 2025-09-07 174952" src="https://github.com/user-attachments/assets/ce331806-3467-4f97-a8ad-82725a79e0f6" />
+<img width="1701" height="973" alt="Capture" src="https://github.com/user-attachments/assets/1dd173c6-87b8-45e0-b4a0-4bed240a87a0" />
