@@ -23,12 +23,22 @@ const useGetAutoInfiniteBoardgames = (endpointName: string) => {
     retry: 1,
   })
 
-  // Automatically fetch next page after each successful page load
+  // Automatically fetch next page after each successful page load.
+  // Stops when a page fails, otherwise it would request that page forever
   useEffect(() => {
-    if (query.hasNextPage && !query.isFetchingNextPage) {
+    if (
+      query.hasNextPage &&
+      !query.isFetchingNextPage &&
+      !query.isFetchNextPageError
+    ) {
       query.fetchNextPage()
     }
-  }, [query.hasNextPage, query.isFetchingNextPage, query.fetchNextPage])
+  }, [
+    query.hasNextPage,
+    query.isFetchingNextPage,
+    query.isFetchNextPageError,
+    query.fetchNextPage,
+  ])
 
   return query
 }

@@ -14,11 +14,13 @@ const BoardgamesGrid = ({ type }: BoardgamesGridProps) => {
     isLoading: isBoardgamesLoading,
     isError: isBoardgamesError,
     isFetchingNextPage: isBoardgamesFetchingNextPage,
+    isFetchNextPageError: isBoardgamesNextPageError,
+    fetchNextPage: fetchNextBoardgames,
   } = useGetAutoInfiniteBoardgames(`${type}-boardgames`)
 
   const [flippedCard, setFlippedCard] = useState<string>()
 
-  if (isBoardgamesError) {
+  if (isBoardgamesError && !boardgames) {
     return (
       <div className="m-auto">
         <span>Error loading data.</span>
@@ -61,6 +63,18 @@ const BoardgamesGrid = ({ type }: BoardgamesGridProps) => {
       </div>
       <div className="self-center mt-8">
         {isBoardgamesFetchingNextPage && '...LOADING MORE...'}
+        {isBoardgamesNextPageError && !isBoardgamesFetchingNextPage && (
+          <div className="flex flex-wrap items-center justify-center gap-4 font-bold">
+            <span>Couldn't load more games.</span>
+            <button
+              type="button"
+              className="rounded-md border-3 px-3 pt-1.5 pb-1 bg-(--color-lilac) shadow-[3px_3px_0_black] transition cursor-pointer hover:translate-[3px] hover:shadow-none focus-visible:outline-4 outline-offset-2 outline-black"
+              onClick={() => fetchNextBoardgames()}
+            >
+              Try again
+            </button>
+          </div>
+        )}
       </div>
     </div>
   )

@@ -1,18 +1,24 @@
 import type { BoardgameMap } from '../../src/types/boardgame.js'
 
+const TIMEOUT_MS = 5000
+
+// Prices are optional: if the service is down, games are shown without them
 export const fetchPrices = async (ids: string[]) => {
   try {
     const url = `https://boardgameprices.co.uk/api/info?eid=${ids.join(',')}&sitename=localhost:3000`
 
-    const response = await fetch(url)
+    const response = await fetch(url, {
+      signal: AbortSignal.timeout(TIMEOUT_MS),
+    })
     if (!response.ok) {
       throw new Error(`Failed to fetch boardgame prices for URL: ${url}`)
     }
 
-    return await response.json()
+    const { items } = await response.json()
+    return { items: items ?? [] }
   } catch (error) {
     console.error('Error fetching boardgame prices:', error)
-    throw error
+    return { items: [] }
   }
 }
 
