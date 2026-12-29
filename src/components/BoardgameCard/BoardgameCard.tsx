@@ -1,7 +1,11 @@
-import type { Boardgame } from '../../types/boardgame.ts'
-import { motion } from 'framer-motion'
-import FrontFace from './FrontFace.tsx'
+import { motion, useReducedMotion } from 'framer-motion'
+import { decodeHTMLEntities } from '../../utils/decodeHTMLEntities.ts'
+import Backward from '../icons/Backward.tsx'
+import Forward from '../icons/Forward.tsx'
 import BackFace from './BackFace.tsx'
+import { cardSize } from './cardStyles.ts'
+import FrontFace from './FrontFace.tsx'
+import type { Boardgame } from '../../types/boardgame.ts'
 
 interface BoardgameCardProps {
   boardgame: Boardgame
@@ -15,23 +19,36 @@ const BoardgameCard = ({
   onClick,
 }: BoardgameCardProps) => {
   const isFlipped = flippedCard === boardgame.id
+  const prefersReducedMotion = useReducedMotion()
+  const name = decodeHTMLEntities(boardgame.name)
 
   return (
-    <motion.div
-      className="relative max-w-3xs min-w-3xs md:max-w-2xs md:min-w-2xs h-70 md:h-90 bg-(--color-red) border-4 rounded-2xl shadow-(--shadow-black) transform-3d cursor-pointer"
+    // The hover target stays still while the card moves, so it can't flicker at the edges
+    <article
+      className={`group cursor-pointer ${cardSize}`}
       onClick={() => onClick(boardgame.id)}
-      animate={{
-        rotateY: isFlipped ? 180 : 0,
-      }}
-      whileHover={{
-        y: 5,
-        x: 5,
-      }}
-      transition={{ duration: 0.5 }}
     >
-      <FrontFace boardgame={boardgame} />
-      <BackFace boardgame={boardgame} />
-    </motion.div>
+      <div className="relative size-full perspective-[1200px] transition-transform group-hover:translate-[5px]">
+        <motion.div
+          className="absolute inset-0 transform-3d"
+          initial={false}
+          animate={{ rotateY: isFlipped ? 180 : 0 }}
+          transition={{ duration: prefersReducedMotion ? 0 : 0.5 }}
+        >
+          <FrontFace boardgame={boardgame} name={name} isHidden={isFlipped} />
+          <BackFace boardgame={boardgame} name={name} isHidden={!isFlipped} />
+        </motion.div>
+
+        {/* Has no handler of its own: its click bubbles up to the card */}
+        <button
+          type="button"
+          className="absolute bottom-4 right-4 md:bottom-5 md:right-5 size-10 p-2 rounded-md border-3 bg-white cursor-pointer hover:bg-(--color-pink) focus-visible:outline-4 outline-offset-2 outline-(--color-blue)"
+          aria-label={isFlipped ? `Back to ${name}` : `More about ${name}`}
+        >
+          {isFlipped ? <Backward /> : <Forward />}
+        </button>
+      </div>
+    </article>
   )
 }
 

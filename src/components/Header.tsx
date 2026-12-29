@@ -12,12 +12,22 @@ export default function Header() {
           DICE & DEALS
         </span>
       </div>
-      <nav className="flex flex-1 gap-4 p-2 px-4 items-center">
-        <Link activeProps={{ className: 'text-white' }} to="/">
+      <nav className="flex flex-1 gap-1 sm:gap-2 p-2 sm:px-4 items-center">
+        <Link
+          className="rounded-md px-1.5 min-[360px]:px-3 text-base min-[360px]:text-lg pt-1.5 pb-1 focus-visible:outline-4 outline-(--color-blue)"
+          activeProps={{ className: 'bg-black text-white' }}
+          inactiveProps={{ className: 'hover:bg-white' }}
+          to="/"
+        >
           <span>TRENDING</span>
         </Link>
 
-        <Link activeProps={{ className: 'text-white' }} to="/best">
+        <Link
+          className="rounded-md px-1.5 min-[360px]:px-3 text-base min-[360px]:text-lg pt-1.5 pb-1 focus-visible:outline-4 outline-(--color-blue)"
+          activeProps={{ className: 'bg-black text-white' }}
+          inactiveProps={{ className: 'hover:bg-white' }}
+          to="/best"
+        >
           <span>CLASSICS</span>
         </Link>
       </nav>

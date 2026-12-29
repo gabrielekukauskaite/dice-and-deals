@@ -1,56 +1,63 @@
-import type { Boardgame } from '../../types/boardgame.ts'
 import { decodeHTMLEntities } from '../../utils/decodeHTMLEntities.ts'
-import Backward from '../icons/Backward.tsx'
-import { motion } from 'framer-motion'
 import ExternalLink from '../icons/ExternalLink.tsx'
+import { cardFace } from './cardStyles.ts'
+import type { Boardgame } from '../../types/boardgame.ts'
+
+const formatList = (items?: Array<string>) =>
+  items?.slice(0, 3).map(decodeHTMLEntities).join(', ')
 
 interface BackFaceProps {
   boardgame: Boardgame
+  name: string
+  isHidden: boolean
 }
 
 //TODO: add if the game is cooperative or not
-const BackFace = ({ boardgame }: BackFaceProps) => {
+const BackFace = ({ boardgame, name, isHidden }: BackFaceProps) => {
+  const categories = formatList(boardgame.categories)
+  const mechanics = formatList(boardgame.mechanics)
+
   return (
-    <div className="backface-hidden absolute h-full rotate-y-180 w-full flex flex-col">
-      <div className="font-bold text-sm border-b-3 p-4 pt-2 pb-2 bg-(--color-red) rounded-t-xl flex flex-col gap-y-1">
-        <span>{decodeHTMLEntities(boardgame.name)}</span>
+    <div
+      className={`${cardFace} flex-col backface-hidden rotate-y-180 shadow-(--shadow-black) transition-shadow group-hover:shadow-none`}
+      inert={isHidden}
+    >
+      <div className="border-b-3 px-3 py-2 md:p-4 bg-(--color-pink)">
+        <h2 className="font-bold text-lg md:text-xl leading-tight text-balance line-clamp-1 md:line-clamp-2">
+          {name}
+        </h2>
+      </div>
+
+      <div className="flex flex-1 min-h-0 flex-col justify-between p-3 md:p-4">
+        <div className="flex flex-col gap-y-3 text-sm md:text-base leading-snug">
+          <p className="line-clamp-3 md:line-clamp-5">
+            {boardgame.description || 'No description for this one yet.'}
+          </p>
+          {categories && (
+            <p className="hidden md:line-clamp-2">
+              <b>Type:</b> {categories}
+            </p>
+          )}
+          {mechanics && (
+            <p className="hidden md:line-clamp-3">
+              <b>Mechanics:</b> {mechanics}
+            </p>
+          )}
+        </div>
+
         <a
-          className="flex text-xs opacity-70"
+          className="flex h-10 w-fit items-center gap-x-1 text-xs min-[360px]:text-sm font-bold underline underline-offset-4 focus-visible:outline-4 outline-(--color-blue)"
           href={`https://boardgamegeek.com/boardgame/${boardgame.id}`}
           target="_blank"
           rel="noopener noreferrer"
           onClick={(e) => e.stopPropagation()}
         >
-          BGG
-          <div className="w-4 h-4">
+          View on BoardGameGeek
+          <span className="size-4" aria-hidden="true">
             <ExternalLink />
-          </div>
+          </span>
         </a>
       </div>
-
-      <div className="flex flex-col pt-2 p-4 h-full justify-between bg-(--color-pink) rounded-b-2xl">
-        <div className="text-sm md:text-base">{boardgame.description}</div>
-
-        {boardgame.priceLink && (
-          <motion.a
-            className="border-3 text-sm md:text-base rounded-md px-2 py-1 shadow-(--shadow-black) bg-(--color-yellow) w-fit"
-            href={boardgame.priceLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            whileHover={{
-              y: 5,
-              x: 5,
-              boxShadow: '0',
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
-            {`Buy from £${boardgame.price?.toFixed(2)}`}
-          </motion.a>
-        )}
-      </div>
-      <span className="absolute bottom-2 right-2 w-4 fill-white opacity-50">
-        <Backward />
-      </span>
     </div>
   )
 }
