@@ -6,7 +6,7 @@ interface BookmarkProps {
 
 const Bookmark = ({ rank }: BookmarkProps) => {
   return (
-    <div className="absolute top-0 left-2 flex items-center rounded fill-(--color-pink)">
+    <div className="absolute top-0 left-2 flex items-center rounded fill-(--color-lilac)">
       <svg className="w-10 h-10 md:w-12 md:h-12">
         <BookmarkIcon />
 

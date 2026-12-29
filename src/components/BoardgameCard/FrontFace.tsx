@@ -101,7 +101,7 @@ const FrontFace = ({ boardgame, name, isHidden }: FrontFaceProps) => {
         <div className="flex h-10 items-center mr-12">
           {boardgame.price != null && boardgame.priceLink ? (
             <a
-              className="flex h-full items-center rounded-md border-3 px-1.5 min-[360px]:px-3 pt-0.5 text-sm min-[360px]:text-base font-bold whitespace-nowrap bg-(--color-yellow) shadow-[3px_3px_0_black] transition hover:translate-[3px] hover:shadow-none focus-visible:outline-4 outline-offset-2 outline-(--color-blue)"
+              className="flex h-full items-center rounded-md border-3 px-1.5 min-[360px]:px-3 pt-0.5 text-sm min-[360px]:text-base font-bold whitespace-nowrap bg-(--color-yellow) shadow-[3px_3px_0_black] transition hover:translate-[3px] hover:shadow-none focus-visible:outline-4 outline-offset-2 outline-black"
               href={boardgame.priceLink}
               target="_blank"
               rel="noopener noreferrer"

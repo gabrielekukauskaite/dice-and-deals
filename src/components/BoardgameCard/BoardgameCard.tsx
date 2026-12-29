@@ -42,7 +42,7 @@ const BoardgameCard = ({
         {/* Has no handler of its own: its click bubbles up to the card */}
         <button
           type="button"
-          className="absolute bottom-4 right-4 md:bottom-5 md:right-5 size-10 p-2 rounded-md border-3 bg-white cursor-pointer hover:bg-(--color-pink) focus-visible:outline-4 outline-offset-2 outline-(--color-blue)"
+          className="absolute bottom-4 right-4 md:bottom-5 md:right-5 size-10 p-2 rounded-md border-3 bg-(--color-red) cursor-pointer hover:bg-(--color-lilac) focus-visible:outline-4 outline-offset-2 outline-black"
           aria-label={isFlipped ? `Back to ${name}` : `More about ${name}`}
         >
           {isFlipped ? <Backward /> : <Forward />}

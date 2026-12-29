@@ -14,7 +14,7 @@ export default function Header() {
       </div>
       <nav className="flex flex-1 gap-1 sm:gap-2 p-2 sm:px-4 items-center">
         <Link
-          className="rounded-md px-1.5 min-[360px]:px-3 text-base min-[360px]:text-lg pt-1.5 pb-1 focus-visible:outline-4 outline-(--color-blue)"
+          className="rounded-md px-1.5 min-[360px]:px-3 text-base min-[360px]:text-lg pt-1.5 pb-1 focus-visible:outline-4 outline-offset-2 outline-black"
           activeProps={{ className: 'bg-black text-white' }}
           inactiveProps={{ className: 'hover:bg-white' }}
           to="/"
@@ -23,7 +23,7 @@ export default function Header() {
         </Link>
 
         <Link
-          className="rounded-md px-1.5 min-[360px]:px-3 text-base min-[360px]:text-lg pt-1.5 pb-1 focus-visible:outline-4 outline-(--color-blue)"
+          className="rounded-md px-1.5 min-[360px]:px-3 text-base min-[360px]:text-lg pt-1.5 pb-1 focus-visible:outline-4 outline-offset-2 outline-black"
           activeProps={{ className: 'bg-black text-white' }}
           inactiveProps={{ className: 'hover:bg-white' }}
           to="/best"

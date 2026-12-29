@@ -22,7 +22,7 @@ const BackFace = ({ boardgame, name, isHidden }: BackFaceProps) => {
       className={`${cardFace} flex-col backface-hidden rotate-y-180 shadow-(--shadow-black) transition-shadow group-hover:shadow-none`}
       inert={isHidden}
     >
-      <div className="border-b-3 px-3 py-2 md:p-4 bg-(--color-pink)">
+      <div className="border-b-3 px-3 py-2 md:p-4 bg-(--color-lilac)">
         <h2 className="font-bold text-lg md:text-xl leading-tight text-balance line-clamp-1 md:line-clamp-2">
           {name}
         </h2>
@@ -46,7 +46,7 @@ const BackFace = ({ boardgame, name, isHidden }: BackFaceProps) => {
         </div>
 
         <a
-          className="flex h-10 w-fit items-center gap-x-1 text-xs min-[360px]:text-sm font-bold underline underline-offset-4 focus-visible:outline-4 outline-(--color-blue)"
+          className="flex h-10 w-fit items-center gap-x-1 text-xs min-[360px]:text-sm font-bold underline underline-offset-4 focus-visible:outline-4 outline-black"
           href={`https://boardgamegeek.com/boardgame/${boardgame.id}`}
           target="_blank"
           rel="noopener noreferrer"

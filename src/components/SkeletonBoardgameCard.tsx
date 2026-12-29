@@ -24,7 +24,7 @@ const SkeletonBoardgameCard = () => {
   return (
     <div className={`relative ${cardSize}`} aria-hidden="true">
       <div className={`${cardFace} md:flex-col shadow-(--shadow-black)`}>
-        <div className={`${cardImage} bg-(--color-pink)`} />
+        <div className={`${cardImage} bg-(--color-lilac)`} />
         <div className="flex flex-1 min-w-0 flex-col justify-between p-3 md:p-4">
           <div className={`h-6 w-4/5 rounded-full ${placeholder}`} />
           <div className="grid grid-cols-[2fr_3fr] md:grid-cols-2 gap-x-2 gap-y-1.5">
